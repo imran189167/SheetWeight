@@ -11,7 +11,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-            - name: Accept Android licenses
+      - name: Accept Android licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -20,7 +20,7 @@ jobs:
         run: |
           P=proj
           mkdir -p $P/app/src/main/java/com/sheetweight/app $P/app/src/main/assets
-          cp index.html $P/app/src/main/assets/index.html
+          cp *.html $P/app/src/main/assets/index.html
           cat > $P/settings.gradle.kts <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -108,4 +108,3 @@ jobs:
         with:
           name: SheetWeight-APK
           path: proj/app/build/outputs/apk/debug/app-debug.apk
-          
